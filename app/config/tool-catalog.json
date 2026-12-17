@@ -1,0 +1,4 @@
+{
+  "commands": ["demo-notes-server", "demo-calendar-server"],
+  "env_names": ["LAB_TOOL_LANG", "LAB_TOOL_TZ"]
+}

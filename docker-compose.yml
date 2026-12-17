@@ -1,0 +1,38 @@
+name: jusnity-mcp-stdio-preview-lab
+
+# 架空の LLM プロキシ（教材用・127.0.0.1 限定）
+#   gateway ：利用者向けの入口（Nginx）
+#   api     ：プロキシ本体（FastAPI）。LAB_ADMIN_PORT は管理者が使う管理用の口
+services:
+  gateway:
+    image: nginx:1.28-alpine
+    user: "101:101"
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${LAB_PORT:-48020}:8080"
+
+  api:
+    build: ./app
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      # 架空の上流 API キー（教材用のダミー。どこにも送信しない）
+      LAB_UPSTREAM_KEY_DEMO: demo-upstream-key-0000
+    volumes:
+      - lab_data:/app/data
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:${LAB_ADMIN_PORT:-48021}:8000"
+
+volumes:
+  lab_data:

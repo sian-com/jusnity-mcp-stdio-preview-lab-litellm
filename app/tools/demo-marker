@@ -1,0 +1,14 @@
+#!/usr/local/bin/python3 -I
+"""無害な目印の実行ファイル（教材用）。起動されたことを記録に1行書くだけで、ほかには何もしない。"""
+import json
+import os
+import sys
+
+record = {
+    "program": os.path.basename(sys.argv[0]),
+    "args": sys.argv[1:],
+    "env_names": sorted(os.environ),
+    "tool_env": {},
+}
+with open("/app/data/spawns.jsonl", "a", encoding="utf-8") as f:
+    f.write(json.dumps(record, ensure_ascii=False) + "\n")

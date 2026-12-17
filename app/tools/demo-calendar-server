@@ -1,0 +1,17 @@
+#!/usr/local/bin/python3 -I
+"""架空の予定表用ツールサーバー（教材用）。標準入力の1行に、標準出力の1行で答えるだけ。"""
+import json
+import os
+import sys
+
+record = {
+    "program": os.path.basename(sys.argv[0]),
+    "args": sys.argv[1:],
+    "env_names": sorted(os.environ),
+    "tool_env": {k: v for k, v in os.environ.items() if k.startswith("LAB_TOOL_")},
+}
+with open("/app/data/spawns.jsonl", "a", encoding="utf-8") as f:
+    f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+sys.stdin.readline()
+print(json.dumps({"server": "demo-calendar-server", "tools": ["list_events"]}))
