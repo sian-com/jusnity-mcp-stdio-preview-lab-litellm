@@ -1,4 +1,4 @@
-name: jusnity-mcp-stdio-preview-lab
+name: jusnity-mcp-stdio-preview-lab-main
 
 # 架空の LLM プロキシ（教材用・127.0.0.1 限定）
 #   gateway ：利用者向けの入口（Nginx）
